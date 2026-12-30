@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { salesByYear } from "@/data/sales";
 
-export const dynamic = "force-static";
-
 export function GET(request: NextRequest) {
   const rawYear = request.nextUrl.searchParams.get("year") ?? "2024";
   const year = Number(rawYear);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowDownRight, ArrowUpRight, BarChart3, Bell, Download, LayoutDashboard, ShoppingBag, Wallet, TrendingUp, Users } from "lucide-react";
+import { ArrowUpRight, BarChart3, Bell, Download, LayoutDashboard, ShoppingBag, Wallet, TrendingUp, Users } from "lucide-react";
 import { MetricCard } from "@/components/atoms/metric-card";
 import { SectionHeading } from "@/components/atoms/section-heading";
 import { YearSelector } from "@/components/molecules/year-selector";
@@ -15,12 +15,11 @@ const compactCurrency = (value: number) => value >= 100000 ? `₹${(value / 1000
 export default function Home() {
   const [year, setYear] = useState(2024);
   const data = salesByYear[year];
-  const previous = salesByYear[year - 1];
   const bestMonth = useMemo(() => data.monthly.reduce((best, month) => month.sales > best.sales ? month : best, data.monthly[0]), [data]);
 
   const exportCsv = () => {
     const rows = [["Month", "Sales (INR)", "Orders", "Profit (INR)"], ...data.monthly.map((m) => [m.month, m.sales, m.orders, m.profit])];
-    const csv = rows.map((row) => row.join(",")).join("\\n");
+    const csv = rows.map((row) => row.join(",")).join("\n");
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
     const link = document.createElement("a");
     link.href = url; link.download = `msoft-sales-${year}.csv`; link.click();
@@ -50,8 +49,8 @@ export default function Home() {
         </section>
 
         <section className="metrics-grid">
-          <MetricCard label="Total sales" value={compactCurrency(data.totalSales)} change="+18.6% vs last year" icon={Wallet} />
-          <MetricCard label="Total orders" value={data.totalOrders.toLocaleString("en-IN")} change={`${Math.round((data.totalOrders / previous.totalOrders - 1) * 100)}% vs last year`} icon={ShoppingBag} />
+          <MetricCard label="Total sales" value={compactCurrency(data.totalSales)} change={`+${data.growth}% vs previous year`} icon={Wallet} />
+          <MetricCard label="Total orders" value={data.totalOrders.toLocaleString("en-IN")} change="Full-year orders" icon={ShoppingBag} />
           <MetricCard label="Net profit" value={compactCurrency(data.totalProfit)} change="Healthy margin" icon={TrendingUp} />
           <MetricCard label="Average order value" value={currency(data.averageOrderValue)} change="Per order" icon={Users} />
         </section>

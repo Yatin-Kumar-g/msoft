@@ -1,63 +1,84 @@
 # MSoft Sales Dashboard
 
-A responsive yearly sales dashboard built with **Next.js App Router**, **TypeScript**, **Recharts**, and an **Atomic Design** component structure.
+A responsive sales analytics dashboard built with **Next.js 15 App Router, TypeScript, Tailwind CSS 4, and Recharts**. It demonstrates Atomic Design by separating reusable UI atoms, molecules, organisms, and a dashboard page.
 
 ## Features
-- Switch between 2022, 2023, and 2024.
-- KPI cards for revenue, orders, net profit, and average order value.
-- Monthly sales trend chart.
-- Category revenue breakdown.
-- Monthly sales table with profit margin.
-- Export the selected year's monthly data to CSV.
-- Responsive layout for desktop, tablet, and mobile.
 
-## Atomic component structure
+- Explore annual sales for 2022, 2023, and 2024.
+- KPI cards for sales revenue, orders, profit, and average order value.
+- Monthly sales visualisation with **line, bar, and pie** chart modes.
+- Sales category breakdown.
+- Custom minimum-sales threshold filter for monthly results.
+- API route at `/api/sales?year=2024`; the dashboard fetches data from this route.
+- Export the selected year's filtered monthly sales to CSV.
+- Responsive desktop and mobile layout.
+
+## Project structure
 
 ```
 app/
+  api/sales/route.ts       # Sales API endpoint
+  dashboard/page.tsx       # Dashboard route
   layout.tsx
-  page.tsx
+  page.tsx                 # Redirects to /dashboard
   globals.css
 components/
-  atoms/
-    metric-card.tsx
-    section-heading.tsx
-  molecules/
-    year-selector.tsx
-  organisms/
-    sales-chart.tsx
-    category-breakdown.tsx
+  atoms/                   # Metric card, section heading
+  molecules/               # Year selector, chart type selector
+  organisms/               # Line, bar, pie chart, category breakdown
+  templates/               # Dashboard composition and state
 data/
-  sales.ts
+  sales.ts                 # Clearly labelled illustrative data
 ```
 
-- **Atoms:** reusable metric card and section heading.
-- **Molecules:** year selector composed from buttons.
-- **Organisms:** chart and category breakdown composed from smaller UI parts.
-- **Page/template layer:** dashboard composition in the Next.js App Router page.
+### Atomic Design
 
-## Data and attribution
+- **Atoms:** metric cards, headings and small reusable controls.
+- **Molecules:** year selector and chart-type selector.
+- **Organisms:** separate line, bar and pie charts, plus category breakdown.
+- **Template:** combines the dashboard sections and handles data, filters and interactions.
+- **Page:** the Next.js `/dashboard` route renders the dashboard template.
 
-The dashboard uses **illustrative mock sales figures** for 2022–2024 so all three requested years can be explored immediately. These values are generated for this demo and are not actual company results or a direct import from Kaggle.
+## Data source and attribution
 
-The data model is inspired by the fields commonly used in the Kaggle Sample Superstore sales dataset (order date, category, sales, quantity/orders, and profit):
+The included figures are **mock/illustrative data**, not verified company sales and not a direct Kaggle download. The data shape (monthly sales, categories and profit) is inspired by public Kaggle Superstore-style datasets:
+
 - [Kaggle – Superstore Dataset Final](https://www.kaggle.com/datasets/vivek468/superstore-dataset-final)
 - [Kaggle – Sales Forecasting](https://www.kaggle.com/datasets/rohitsahoo/sales-forecasting)
 
-To use real Kaggle data, download a dataset you have permission to use, aggregate its transactions by year/month/category, and replace the sample records in `data/sales.ts`. The commonly shared Sample Superstore dataset covers historical years rather than the 2022–2024 period, so it is referenced for schema inspiration only.
+These datasets are historical and do not provide a verified 2022–2024 series for this demo. The dashboard therefore uses mock figures for all three requested years. Replace `data/sales.ts` with licensed/downloaded data to use actual results.
 
-## Run locally
+## API integration
+
+The client fetches `/api/sales?year=2024`. The current API route reads the local mock dataset, so it demonstrates the API integration pattern without requiring an external API key. To connect a real provider, replace the route handler's data source with the provider fetch and keep the response shape compatible with `YearSales`.
+
+## Setup
+
+**Requirements:** Node.js 20.9 or later and npm.
 
 ```bash
+git clone https://github.com/Yatin-Kumar-g/msoft.git
+cd msoft
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000/dashboard](http://localhost:3000/dashboard).
 
-## Production build
+## Production
 
 ```bash
 npm run build
 npm start
 ```
+
+## Useful scripts
+
+- `npm run dev` – start development server.
+- `npm run build` – create production build.
+- `npm run start` – serve production build.
+- `npm run lint` – run ESLint.
+
+## Notes
+
+This is a frontend learning/demo project. It has no authentication, database, or external live sales provider configured. The API endpoint is an internal Next.js route backed by the mock dataset.

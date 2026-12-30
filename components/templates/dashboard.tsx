@@ -25,6 +25,18 @@ export function Dashboard() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    const syncActiveSection = () => {
+      const hash = window.location.hash;
+      if (hash === "#sales") setActiveSection("sales");
+      else if (hash === "#categories") setActiveSection("categories");
+      else setActiveSection("overview");
+    };
+    syncActiveSection();
+    window.addEventListener("hashchange", syncActiveSection);
+    return () => window.removeEventListener("hashchange", syncActiveSection);
+  }, []);
+
+  useEffect(() => {
     const controller = new AbortController();
     async function loadSales() {
       setLoading(true);

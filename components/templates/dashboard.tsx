@@ -17,6 +17,7 @@ const compactCurrency = (value: number) => value >= 100000 ? `₹${(value / 1000
 
 export function Dashboard() {
   const [year, setYear] = useState(2024);
+  const [activeSection, setActiveSection] = useState<"overview" | "sales" | "categories">("overview");
   const [chartType, setChartType] = useState<ChartType>("line");
   const [threshold, setThreshold] = useState("0");
   const [data, setData] = useState<YearSales | null>(null);
@@ -62,9 +63,9 @@ export function Dashboard() {
       <aside className="sidebar">
         <div className="brand"><span className="brand-mark">m</span><span>msoft<span className="brand-dot">.</span></span></div>
         <div className="side-label">WORKSPACE</div>
-        <a className="nav-link selected" href="#overview"><LayoutDashboard size={18} />Overview</a>
-        <a className="nav-link" href="#sales"><BarChart3 size={18} />Sales analytics</a>
-        <a className="nav-link" href="#categories"><ShoppingBag size={18} />Categories</a>
+        <a className={`nav-link ${activeSection === "overview" ? "selected" : ""}`} href="#overview" aria-current={activeSection === "overview" ? "page" : undefined} onClick={() => setActiveSection("overview")}><LayoutDashboard size={18} />Overview</a>
+        <a className={`nav-link ${activeSection === "sales" ? "selected" : ""}`} href="#sales" aria-current={activeSection === "sales" ? "location" : undefined} onClick={() => setActiveSection("sales")}><BarChart3 size={18} />Sales analytics</a>
+        <a className={`nav-link ${activeSection === "categories" ? "selected" : ""}`} href="#categories" aria-current={activeSection === "categories" ? "location" : undefined} onClick={() => setActiveSection("categories")}><ShoppingBag size={18} />Categories</a>
         <div className="sidebar-bottom"><div className="avatar">MS</div><div><strong>Sales team</strong><span>Workspace</span></div></div>
       </aside>
 
